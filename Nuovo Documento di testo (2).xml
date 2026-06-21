@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twister Brawl | Элитный Приватный Сервер</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-card: #141518;
+            --border-color: #23262d;
+            --text-main: #ffffff;
+            --text-muted: #8b8f99;
+            --accent-green: #00ff66; /* Verde per il bottone principale */
+            --accent-blue: #0084FF;  /* NUOVO COLORE PRINCIPALE: BLU ELETTRICO */
+            --accent-tg: #29A9EB;    /* Blu per Telegram */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, #1a1c20 0%, var(--bg-dark) 60%);
+            color: var(--text-main);
+            font-family: 'Roboto Condensed', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 4px; }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 11, 14, 0.8);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--accent-blue); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--text-main); }
+
+        .tg-btn {
+            background: var(--accent-tg);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: background 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tg-btn:hover { 
+            background: #1c8bc4; 
+            box-shadow: 0 0 15px rgba(41, 169, 235, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+        }
+
+        .countdown-wrapper {
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .countdown-timer {
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            text-shadow: 0 0 15px rgba(0, 132, 255, 0.6);
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            text-shadow: 0 0 30px rgba(0, 132, 255, 0.3);
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+        .hero p strong { color: var(--accent-green); }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+        }
+        .btn-primary:hover {
+            background: #00cc52;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px rgba(0, 255, 102, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--text-muted);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-blue);
+            background: rgba(0, 132, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 132, 255, 0.3);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3.5rem; }
+            .features { grid-template-columns: 1fr 1fr; padding: 20px; }
+            nav { display: none; }
+            header { padding: 15px 20px; }
+        }
+        @media (max-width: 500px) {
+            .features { grid-template-columns: 1fr; }
+            .btn { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">TWISTER<span>BRAWL</span></a>
+        <nav>
+            <ul>
+                <li><a href="#">Обновления</a></li>
+                <li><a href="#">Статистика</a></li>
+                <li><a href="#">Правила</a></li>
+            </ul>
+        </nav>
+        <a href="https://t.me/twisterbrawl" class="tg-btn" target="_blank">
+            ✈️ Канал Telegram
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="countdown-wrapper">
+            До нового сезона: <span class="countdown-timer" id="timer">30 ДНЕЙ, 0 ЧАСОВ, 0 МИНУТ</span>
+        </div>
+        
+        <h1>TWISTER BRAWL</h1>
+        <p>Премиальный приватный сервер. Версия <strong>54</strong> уже доступна для скачивания. Войди в элиту и доминируй в рейтингах без ограничений.</p>
+        
+        <div class="btn-group">
+            <!-- LINK 1: DOWNLOAD ANDROID 9-14 -->
+            <a href="https://gofile.io/d/eJd00y" class="btn btn-primary" target="_blank">
+                Скачать APK (9-14)
+            </a>
+            <!-- LINK 2: DOWNLOAD ANDROID 15-16 -->
+            <a href="https://gofile.io/d/eJd00y" class="btn btn-secondary" target="_blank">
+                Скачать APK (15-16)
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section (4 Cards) -->
+    <section class="features">
+        <div class="feature-card">
+            <span class="card-icon">🛡️</span>
+            <h3>Стабильно</h3>
+            <p>Аптайм 99.9% без вылетов и сбоев.</p>
+        </div>
+        <div class="feature-card">
+            <span class="card-icon">⚡</span>
+            <h3>Пинг CSI</h3>
+            <p>Минимальная задержка и идеальный отклик.</p>
+        </div>
+        <div class="feature-card">
+            <span class="card-icon">💰</span>
+            <h3>Бесплатно</h3>
+            <p>Все бойцы и ресурсы разблокированы.</p>
+        </div>
+        <div class="feature-card">
+            <span class="card-icon">🔄</span>
+            <h3>Обновления</h3>
+            <p>Регулярные ивенты и новые патчи.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Twister Brawl Private Server. Не аффилирован с Supercell.</p>
+    </footer>
+
+    <!-- Script per il conto alla rovescia di 30 giorni -->
+    <script>
+        // Imposta il conto alla rovescia a 30 giorni esatti da oggi
+        const countDownDate = new Date().getTime() + (30 * 24 * 60 * 60 * 1000);
+
+        const timerElement = document.getElementById('timer');
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            timerElement.innerHTML = `${days} ДНЕЙ, ${hours} ЧАСОВ, ${minutes} МИНУТ, ${seconds} СЕКУНД`;
+
+            if (distance < 0) {
+                clearInterval(interval);
+                timerElement.innerHTML = "СЕЗОН НАЧАЛСЯ!";
+            }
+        }
+
+        const interval = setInterval(updateTimer, 1000);
+        updateTimer(); // Chiamata iniziale
+    </script>
+</body>
+</html>
